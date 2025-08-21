@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StraitX 支付 API 中文文档</title>
+    <meta name="description" content="StraitX 支付系统 API 专业中文文档 - 支付服务提供商、金融机构和商户集成指南">
+    <meta name="keywords" content="StraitX, 支付API, 中文文档, 支付集成, 金融API, 支付服务">
+    
+    <!-- SEO for Chinese market -->
+    <meta property="og:title" content="StraitX 支付 API 中文文档">
+    <meta property="og:description" content="专业的支付系统 API 中文文档，适用于支付服务提供商、金融机构和商户">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_CN">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .main-content {
+            background: white;
+            margin: 2rem auto;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .section {
+            margin-bottom: 2rem;
+        }
+        
+        .section h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .doc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .doc-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 1.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .doc-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .doc-card h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .doc-card p {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .doc-link {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        
+        .doc-link:hover {
+            background: #2980b9;
+        }
+        
+        .quick-start {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .quick-start h2 {
+            border: none;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .quick-start-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .quick-start-item {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 6px;
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .language-switcher a {
+            text-decoration: none;
+            color: #333;
+            margin: 0 0.5rem;
+        }
+        
+        .language-switcher a.active {
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .main-content {
+                margin: 1rem auto;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <a href="https://docs.straitsx.com">English</a> | 
+        <a href="#" class="active">中文</a>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1>StraitX 支付 API 中文文档</h1>
+            <p>专业的支付系统集成指南 - 支持支付服务提供商、金融机构和商户</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Quick Start Section -->
+        <section class="quick-start">
+            <h2>🚀 快速开始</h2>
+            <p>选择您的角色，快速找到相关文档：</p>
+            <div class="quick-start-grid">
+                <div class="quick-start-item">
+                    <h3>💳 支付服务提供商</h3>
+                    <p>PSP 集成和合规指南</p>
+                </div>
+                <div class="quick-start-item">
+                    <h3>🏦 金融机构</h3>
+                    <p>银行和金融机构集成</p>
+                </div>
+                <div class="quick-start-item">
+                    <h3>🛒 商户</h3>
+                    <p>商户支付集成方案</p>
+                </div>
+                <div class="quick-start-item">
+                    <h3>⚖️ 合规团队</h3>
+                    <p>监管合规和风险管理</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="main-content">
+            <!-- Core Integration -->
+            <section class="section">
+                <h2>💳 核心集成文档</h2>
+                <div class="doc-grid">
+                    <div class="doc-card">
+                        <h3>快速入门指南</h3>
+                        <p>新用户必读，了解 StraitX 支付系统基础概念和集成流程</p>
+                        <a href="payment_docs_getting-started.md" class="doc-link">开始阅读</a>
+                    </div>
+                    <div class="doc-card">
+                        <h3>身份认证</h3>
+                        <p>API 访问配置、密钥管理和安全认证机制</p>
+                        <a href="payment_docs_authentication.md" class="doc-link">查看详情</a>
+                    </div>
+                    <div class="doc-card">
+                        <h3>API 密钥管理</h3>
+                        <p>密钥生成、权限控制和安全最佳实践</p>
+                        <a href="payment_docs_api-keys.md" class="doc-link">了解更多</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Payment Models -->
+            <section class="section">
+                <h2>🔄 支付模式</h2>
+                <div class="doc-grid">
+                    <div class="doc-card">
+                        <h3>第一方转账</h3>
+                        <p>直接账户间转账，支持客户档案和增强版客户档案</p>
+                        <a href="payment_docs_first-party-transfer.md" class="doc-link">查看文档</a>
+                    </div>
+                    <div class="doc-card">
+                        <h3>第三方转账</h3>
+                        <p>通过中介机构进行的转账服务</p>
+                        <a href="payment_docs_third-party-transfer.md" class="doc-link">查看文档</a>
+                    </div>
+                    <div class="doc-card">
+                        <h3>客户档案对比</h3>
+                        <p>了解基础客户档案 (CP) 和增强版 (CP+) 的区别</p>
+                        <a href="payment_docs_customer-profilecp-vs-customer-profilecp.md" class="doc-link">对比详情</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Payment Processing -->
+            <section class="section">
+                <h2>💰 支付处理</h2>
+                <div class="doc-grid">
+                    <div class="doc-card">
+                        <h3>第一方付款</h3>
+                        <p>客户直接向商户付款的处理流程</p>
+                        <a href="payment_docs_first-party-payment.md" class="doc-link">查看流程</a>
+                    </div>
+                    <div class="doc-card">
+                        <h3>第一方支付</h3>
+                        <p>商户直接向客户支付的处理流程</p>
+                        <a href="payment_docs_first-party-payout.md" class="doc-link">查看流程</a>
+                    </div>
+                    <div class="doc-card">
+                        <h3>第三方付款</h3>
+                        <p>通过第三方进行的付款处理</p>
+                        <a href="payment_docs_third-party-payment.md" class="doc-link">查看流程</a>
+                    </div>
+                    <div class="doc-card">
+                        <h3>第三方支付</h3>
+                        <p>通过第三方进行的支付处理</p>
+                        <a href="payment_docs_third-party-payout.md" class="doc-link">查看流程</a>
+                    </div>
+                    <div class="doc-card">
+                        <h3>定期支付</h3>
+                        <p>预设周期性支付的配置和管理</p>
+                        <a href="payment_docs_regular-payout.md" class="doc-link">配置指南</a>
+                    </div>
+                    <div class="doc-card">
+                        <h3>PayNow 集成</h3>
+                        <p>新加坡 PayNow 即时支付系统集成指南</p>
+                        <a href="payment_docs_paynow-transfer-payments-guide.md" class="doc-link">集成指南</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technical Integration -->
+            <section class="section">
+                <h2>🔧 技术集成</h2>
+                <div class="doc-grid">
+                    <div class="doc-card">
+                        <h3>错误处理</h3>
+                        <p>支付错误代码、解决方案和故障排除</p>
+                        <a href="payment_docs_errors.md" class="doc-link">错误参考</a>
+                    </div>
+                    <div class="doc-card">
+                        <h3>网络钩子配置</h3>
+                        <p>支付状态回调和通知配置</p>
+                        <a href="payment_docs_webhooks-callbacks.md" class="doc-link">配置指南</a>
+                    </div>
+                    <div class="doc-card">
+                        <h3>源 IP 地址</h3>
+                        <p>StraitX 系统的源 IP 地址列表</p>
+                        <a href="payment_docs_source-ip-addresses.md" class="doc-link">IP 列表</a>
+                    </div>
+                    <div class="doc-card">
+                        <h3>区块链转出</h3>
+                        <p>区块链网络转出操作指南</p>
+                        <a href="payment_docs_blockchain-transfer-out-guide.md" class="doc-link">操作指南</a>
+                    </div>
+                    <div class="doc-card">
+                        <h3>兑换 API</h3>
+                        <p>货币兑换和汇率 API 使用说明</p>
+                        <a href="payment_docs_swap-api.md" class="doc-link">API 文档</a>
+                    </div>
+                    <div class="doc-card">
+                        <h3>快速支付用途代码</h3>
+                        <p>FAST 支付系统的用途代码说明</p>
+                        <a href="payment_docs_purpose-code-for-fast-payouts.md" class="doc-link">代码参考</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ Section -->
+            <section class="section">
+                <h2>❓ 常见问题</h2>
+                <div class="doc-grid">
+                    <div class="doc-card">
+                        <h3>常见问题解答</h3>
+                        <p>支付集成过程中的常见问题和解决方案</p>
+                        <a href="payment_docs_common-faqs.md" class="doc-link">查看 FAQ</a>
+                    </div>
+                    <div class="doc-card">
+                        <h3>客户档案 FAQ</h3>
+                        <p>客户档案创建和管理相关问题</p>
+                        <a href="payment_docs_customer-profile-faqs.md" class="doc-link">档案 FAQ</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Support Section -->
+            <section class="section">
+                <h2>🆘 技术支持</h2>
+                <div class="doc-grid">
+                    <div class="doc-card">
+                        <h3>集成支持</h3>
+                        <p>获取专业的支付集成技术支持</p>
+                        <a href="mailto:support@straitsx.com" class="doc-link">联系支持</a>
+                    </div>
+                    <div class="doc-card">
+                        <h3>合规咨询</h3>
+                        <p>监管合规和风险管理咨询服务</p>
+                        <a href="mailto:compliance@straitsx.com" class="doc-link">合规咨询</a>
+                    </div>
+                    <div class="doc-card">
+                        <h3>商务合作</h3>
+                        <p>商务合作和合作伙伴关系</p>
+                        <a href="mailto:business@straitsx.com" class="doc-link">商务联系</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 StraitX. 保留所有权利。</p>
+            <p>专业支付 API 服务 | 安全 · 可靠 · 合规</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple analytics tracking (replace with your analytics code)
+        console.log('StraitX Chinese Documentation Loaded');
+        
+        // Track page views for Chinese documentation
+        if (typeof gtag !== 'undefined') {
+            gtag('event', 'page_view', {
+                page_title: 'StraitX Chinese Documentation',
+                page_location: window.location.href,
+                language: 'zh-CN'
+            });
+        }
+    </script>
+</body>
+</html>
